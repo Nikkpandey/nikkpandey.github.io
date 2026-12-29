@@ -199,7 +199,8 @@ nav a.on{color:var(--text);border-bottom:2px solid var(--acc)}
 <script>
 (function(){
   const c=document.getElementById('bg'), x=c.getContext('2d'), root=document.documentElement;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches, gap=44;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches?.5:1, gap=44;
+  let still=false; try{still=localStorage.getItem('motion')==='off'}catch(e){}
   let w,h,packets=[],mx=-999,my=-999,last=0;
 
   const make=()=>{
@@ -224,7 +225,7 @@ nav a.on{color:var(--text);border-bottom:2px solid var(--acc)}
     }
     // packets moving along the grid lines
     packets.forEach((p,n)=>{
-      p.pos+=p.dir*p.speed*dt;
+      p.pos+=p.dir*p.speed*calm*dt;
       const max=(p.across?w:h)+p.len;
       if(p.pos>max)p.pos=-p.len; if(p.pos<-p.len)p.pos=max;
       const tail=p.pos-p.dir*p.len, col=n%3?acc:blue;
@@ -237,11 +238,17 @@ nav a.on{color:var(--text);border-bottom:2px solid var(--acc)}
     });
     x.globalAlpha=1;
   }
-  const tick=t=>{draw(Math.min((t-last)/1000,.05)); last=t; requestAnimationFrame(tick)};
+  const tick=t=>{if(!still)draw(Math.min((t-last)/1000,.05)); last=t; requestAnimationFrame(tick)};
   addEventListener('resize',size);
   addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
   addEventListener('click',()=>{if(still)draw(0)});
-  size(); if(!still)requestAnimationFrame(tick);
+  size(); requestAnimationFrame(tick);
+
+  // pause or play the background
+  const sw=document.createElement('a');
+  sw.href='#'; sw.textContent=still?'play':'pause';
+  sw.onclick=e=>{e.preventDefault(); still=!still; sw.textContent=still?'play':'pause'; try{localStorage.setItem('motion',still?'off':'on')}catch(e){}};
+  document.querySelector('nav .wrap div').appendChild(sw);
 })();
 </script>
 </body>
