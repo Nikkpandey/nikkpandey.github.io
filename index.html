@@ -128,5 +128,72 @@ pre{padding:18px;font:13px/1.8 var(--mono);overflow-x:auto}
 </section>
 <footer>© Nikhil Pandey</footer>
 </main>
+<style>
+h2{border-bottom:1px dashed var(--line);padding-bottom:8px}
+h2 span{font-size:0}h2 span::before{content:"//";font-size:22px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 32px}
+.stats .card{background:none;border:0;border-left:3px solid var(--acc);border-radius:0;padding:0 0 0 12px}
+.stats b{font-size:22px}
+.card{border-radius:6px}
+.proj,.job{transition:border-color .2s,transform .2s}
+.proj:hover{transform:translateY(-3px);border-color:var(--acc)}.job:hover{border-color:var(--blue)}
+nav .wrap div{display:flex;flex-wrap:wrap}
+nav a.on{color:var(--text);border-bottom:2px solid var(--acc)}
+.bar button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font:inherit;cursor:pointer;padding:2px 6px}
+.bar button.on{color:var(--text);border-color:var(--acc)}
+.tool{background:none;cursor:pointer}
+:root.light{--bg:#faf8f3;--card:#fff;--line:#ddd6c8;--text:#22201c;--mut:#5d584f;--acc:#12784a;--blue:#1d5fa8;--str:#9a5a0a}
+.light nav{background:#faf8f3ee}.light .btn.main{color:#fff}
+.light .code{--text:#e6edf3;--mut:#9aa7b6;--blue:#79b8ff;--str:#f0b86e;--acc:#5ee0a0;color:var(--text)}
+</style>
+<script>
+(function(){
+  const $=s=>document.querySelector(s), root=document.documentElement;
+
+  // two files in the code window
+  const bar=$('.bar'), pre=$('.code pre'), java=pre.innerHTML;
+  const deluge=`<span class="k">void</span> <span class="t">automation.welcome</span>(<span class="k">int</span> leadId)
+{
+  lead = zoho.crm.getRecordById(<span class="s">"Leads"</span>, leadId);
+  <span class="k">if</span>(lead.get(<span class="s">"Email"</span>) != <span class="k">null</span>)
+  {
+    <span class="k">info</span> <span class="s">"Hello "</span> + lead.get(<span class="s">"Last_Name"</span>);
+  }
+}`;
+  bar.lastChild.remove();
+  [['Developer.java',java],['welcome.dg',deluge]].forEach(([name,code],i)=>{
+    const b=document.createElement('button');
+    b.textContent=name; if(!i)b.className='on';
+    b.onclick=()=>{pre.innerHTML=code; bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));};
+    bar.appendChild(b);
+  });
+
+  // light and dark theme
+  const theme=document.createElement('a');
+  theme.href='#';
+  const paint=light=>{root.classList.toggle('light',light); theme.textContent=light?'dark':'light';};
+  let saved=null; try{saved=localStorage.getItem('theme')}catch(e){}
+  paint(saved==='light');
+  theme.onclick=e=>{e.preventDefault(); const l=!root.classList.contains('light'); paint(l); try{localStorage.setItem('theme',l?'light':'dark')}catch(e){}};
+  $('nav .wrap div').appendChild(theme);
+
+  // copy email
+  const copy=document.createElement('button');
+  copy.className='btn tool'; copy.textContent='Copy email';
+  copy.onclick=()=>navigator.clipboard.writeText('nikhilpandey2023@gmail.com')
+    .then(()=>copy.textContent='Copied',()=>copy.textContent='Copy failed');
+  $('#contact .btns').appendChild(copy);
+
+  // mark the section you are reading
+  const links=[...document.querySelectorAll('nav a[href^="#"]')].filter(a=>a.hash);
+  const mark=()=>{
+    let cur='';
+    links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<140)cur=a.hash});
+    if(innerHeight+scrollY>=root.scrollHeight-4)cur='#contact';
+    links.forEach(a=>a.classList.toggle('on',a.hash===cur));
+  };
+  addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
 </body>
 </html>
