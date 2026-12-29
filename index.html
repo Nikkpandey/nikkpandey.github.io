@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikhil Pandey | Software Developer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#0d1117;--card:#141b24;--line:#273142;--text:#e6edf3;--mut:#9aa7b6;--acc:#5ee0a0;--blue:#79b8ff;--str:#f0b86e;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:600 22px var(--mono);margin-bottom:24px}h2 span{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+nav{position:sticky;top:0;background:#0d1117ee;border-bottom:1px solid var(--line);z-index:2;font:14px var(--mono)}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:14px;padding-bottom:14px}
+nav b{color:var(--acc)}nav a{color:var(--mut);margin-right:16px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:64px 0}
+.hero>*{min-width:0}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.1;margin:8px 0 14px}
+.tag{font:14px var(--mono);color:var(--acc)}
+.hero p{color:var(--mut)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{border:1px solid var(--line);border-radius:8px;padding:10px 18px;color:var(--text);font:14px var(--mono)}
+.btn:hover{border-color:var(--acc);text-decoration:none}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#06210f;font-weight:600}
+.code{background:#0a0e13;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--mut)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#384355}
+pre{padding:18px;font:13px/1.8 var(--mono);overflow-x:auto}
+.k{color:#ff7b92}.t{color:var(--blue)}.s{color:var(--str)}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
+#about p{max-width:720px;color:var(--mut);margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:26px}
+.stats b{display:block;font:600 28px var(--mono);color:var(--acc)}.stats small{color:var(--mut)}
+.job{margin-bottom:16px}.job h3{font-size:18px}.job .d{font:13px var(--mono);color:var(--acc);margin-bottom:10px}
+.job ul{padding-left:18px;color:var(--mut)}.job li{margin-bottom:6px}
+.grid,.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.proj{display:flex;flex-direction:column;gap:12px}.proj h3{font-size:18px;line-height:1.35}.proj p{color:var(--mut);flex:1}
+.proj code{font:12px/1.8 var(--mono);color:var(--str)}.proj a,.proj em{font:13px var(--mono);font-style:normal}.proj em{color:var(--acc)}
+.sk h3{font:600 14px var(--mono);color:var(--blue);margin-bottom:12px}
+.sk span{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:3px 10px;margin:0 4px 8px 0;font-size:13px}
+.edu p,#contact p{color:var(--mut)}footer{padding:28px 0;font:12px var(--mono);color:var(--mut)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>~/nikhil-pandey</b><div><a href="#about">about</a><a href="#work">work</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#contact">contact</a></div></div></nav>
+<main class="wrap">
+<header class="hero">
+<div>
+<div class="tag">// Software Developer, Gurugram</div>
+<h1>Nikhil Pandey</h1>
+<p>I build Zoho automations, API integrations and Java backend services. I like the part of software that works quietly behind the screen.</p>
+<div class="btns"><a class="btn main" href="#projects">See projects</a><a class="btn" href="https://github.com/Nikkpandey" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com/in/nikhilpandey02/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div>
+<div class="code">
+<div class="bar"><i></i><i></i><i></i>&nbsp;Developer.java</div>
+<pre><span class="k">public class</span> <span class="t">Developer</span> {
+  <span class="t">String</span> name  = <span class="s">"Nikhil Pandey"</span>;
+  <span class="t">String</span> role  = <span class="s">"Software Developer"</span>;
+  <span class="t">String</span> city  = <span class="s">"Gurugram"</span>;
+  <span class="t">String</span>[] java = {<span class="s">"Spring Boot"</span>,
+      <span class="s">"Hibernate"</span>, <span class="s">"MySQL"</span>};
+  <span class="t">String</span>[] zoho = {<span class="s">"Deluge"</span>,
+      <span class="s">"CRM"</span>, <span class="s">"Creator"</span>, <span class="s">"Books"</span>};
+}</pre>
+</div>
+</header>
+<section id="about">
+<h2><span>01.</span> About</h2>
+<p>I'm a Software Developer at CRM Masters Infotech with 2 years of experience, mostly on Zoho. I write Deluge functions, build widgets, connect systems over REST APIs and talk to clients about what they need.</p>
+<p>I also work with Java. I did an apprenticeship at STPI and I'm building Spring Boot projects to go deeper into backend development. I'm open to Java backend and Zoho developer roles.</p>
+<div class="stats">
+<div class="card"><b>10+</b><small>client projects</small></div>
+<div class="card"><b>5+</b><small>REST API integrations</small></div>
+<div class="card"><b>25+</b><small>production issues resolved</small></div>
+<div class="card"><b>30%</b><small>faster report generation</small></div>
+</div>
+</section>
+<section id="work">
+<h2><span>02.</span> Work</h2>
+<div class="card job"><h3>Software Developer, CRM Masters Infotech</h3><div class="d">Dec 2024 to present · Gurugram</div>
+<ul>
+<li>Deluge functions and workflow automation across Zoho CRM, Books, Inventory, Creator and Projects.</li>
+<li>Two-way sync between Zoho CRM and Zoho Books for quotes, sales orders and invoices, with a lock field to stop update loops.</li>
+<li>JavaScript CRM widget with cascading dropdowns that pick the right SKU.</li>
+<li>Work order system across CRM, Creator, Projects and Books for a fabrication client, including a shop-floor time tracking widget.</li>
+<li>Preview widgets for quotes, orders and invoices, and a Zoho Sign workflow.</li>
+<li>Requirement gathering, design documents and live system support. Received Employee of the Month.</li>
+</ul></div>
+<div class="card job"><h3>Java Apprentice Trainee, Software Technology Parks of India</h3><div class="d">Oct 2023 to Jun 2024 · Gurugram</div>
+<ul>
+<li>Built a Java web application with JSP, Servlets, Hibernate, JDBC and MySQL.</li>
+<li>Designed MySQL schemas, added create, read, update and delete features and tuned SQL queries.</li>
+</ul></div>
+</section>
+<section id="projects">
+<h2><span>03.</span> Projects</h2>
+<div class="grid">
+<article class="card proj"><h3>Inventory Management REST API</h3><p>A backend API for managing inventory, built as a personal project.</p><code>Java 21 · Spring Boot · JPA · MySQL · Maven</code><em>In progress</em></article>
+<article class="card proj"><h3>Employee Management REST API</h3><p>Create, read, update and delete APIs for employee records, split into controller, service and repository layers.</p><code>Java · Spring Boot · Hibernate · MySQL</code><a href="https://github.com/Nikkpandey/employee-management-api" target="_blank" rel="noopener">View on GitHub →</a></article>
+<article class="card proj"><h3>E-Commerce Platform</h3><p>Login, product listing, cart and order management with its own database design.</p><code>Java · JSP · Servlets · Hibernate · MySQL</code><a href="https://github.com/Nikkpandey/ecommerce-platform" target="_blank" rel="noopener">View on GitHub →</a></article>
+</div>
+</section>
+<section id="skills">
+<h2><span>04.</span> Skills</h2>
+<div class="sk">
+<div class="card"><h3>java_backend</h3><span>Core Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>Hibernate</span><span>JDBC</span><span>Servlets</span><span>JSP</span><span>REST APIs</span></div>
+<div class="card"><h3>zoho</h3><span>Deluge</span><span>CRM</span><span>Creator</span><span>Books</span><span>Inventory</span><span>Projects</span><span>Analytics</span><span>Writer</span><span>Sign</span><span>Widgets</span><span>COQL</span></div>
+<div class="card"><h3>data_and_tools</h3><span>SQL</span><span>MySQL</span><span>JavaScript</span><span>HTML</span><span>Git</span><span>GitHub</span><span>Maven</span><span>Postman</span><span>IntelliJ IDEA</span><span>Eclipse</span></div>
+</div>
+</section>
+<section id="education">
+<h2><span>05.</span> Education</h2>
+<div class="grid">
+<div class="card edu"><h3>B.Tech, Computer Science and Engineering</h3><p>Graphic Era Hill University, Dehradun<br>2019 to 2023</p></div>
+<div class="card edu"><h3>Certifications</h3><p>Core Java, Internshala<br>Spring Framework and Spring Boot, Udemy<br>Data Structures and Algorithms, PrepInsta</p></div>
+</div>
+</section>
+<section id="contact">
+<h2><span>06.</span> Contact</h2>
+<p>If you're hiring or want to talk about Zoho or Java work, write to me.</p>
+<div class="btns"><a class="btn main" href="mailto:nikhilpandey2023@gmail.com">nikhilpandey2023@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/nikhilpandey02/" target="_blank" rel="noopener">LinkedIn</a></div>
+</section>
+<footer>© Nikhil Pandey</footer>
+</main>
+</body>
+</html>
